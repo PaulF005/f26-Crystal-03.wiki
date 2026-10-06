@@ -1,7 +1,6 @@
-Welcome to the f26-Crystal-03 wiki!
-# KIP
+# JHipster
 
-This application was generated using JHipster 9.3.0. You can find documentation and help in the JHipster 9.3.0 documentation archive.
+The application was generated using JHipster 9.3.0. You can find documentation and help in the JHipster 9.3.0 documentation archive.
 
 KIP uses JHipster for application scaffolding and entity generation. The project's domain data is maintained separately using our team's manually maintained CSV files rather than JHipster-generated fake development data.
 
