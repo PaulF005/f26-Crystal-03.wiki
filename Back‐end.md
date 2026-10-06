@@ -252,13 +252,11 @@ This builds a clean local database using your updated schema configurations and 
 Then boot up the application:
 bash ./gradlew 
 This builds a clean local database using your updated schema configurations and seeds it successfully using your team's production-ready CSV data.
-## Testing## Backend
+## Testing
 Execute unit and integration testing reports with:
 bash ./gradlew test integrationTest jacocoTestReport 
-## Frontend
-Frontend unit tests use Vitest:
-bash ./npmw test 
-## Building for Production## Packaging as JAR
+# Building for Production
+## Packaging as JAR
 To build the final JAR production package:
 bash ./gradlew -Pprod clean bootJar 
 Run it locally with:
