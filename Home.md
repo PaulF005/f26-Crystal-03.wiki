@@ -76,7 +76,7 @@ The Developer Guide documents the architecture, configuration, implementation, t
   * TODO: Prerequisites (Node.js, Java, Docker)
   * TODO: Environment Configuration
   * TODO: Running Front-end and Back-end Components Locally
-* [[Data-Initialization-Process]]
+* [[Data Initialization]]
   * Application Launching (JHipster / Docker)
   * Database Initialization
   * Seeding Virginia Traffic Law Mock Data
