@@ -32,12 +32,16 @@ The User Manual documents the interfaces, processes, and tasks associated with u
   * Creating an Account
   * Logging In and Out
   * Account Authentication
-* [[Page: Dashboard]]
-  * Performance Metrics and History
-  * Progress Tracking and Reporting
+* [[Page: User Settings]]
+  * Available Configuration Options
+  * Enabling and Disabling Sound Effects
+  * Saving User Preferences
 
 ### 1.3 Learning & Gameplay
 
+* [[Page: Dashboard]]
+  * Performance Metrics and History
+  * Progress Tracking and Reporting
 * [[Page: Browser]]
   * Browsing Available Legal Topics
   * Selecting Learning Activities
@@ -50,13 +54,6 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 * [[Page: Admin Panel]]
   * Content Management
   * Legal Reference Management
-
-### 1.5 Settings & Preferences
-
-* [[Page: User Settings]]
-  * Available Configuration Options
-  * Enabling and Disabling Sound Effects
-  * Saving User Preferences
 
 ## 2. Developer Guide
 
