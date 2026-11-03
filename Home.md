@@ -12,8 +12,6 @@
 
 # Table of Contents
 
-***
-
 ## 1. Knowledge is Power
 * [[Home]]
   * Product Introduction (Abbreviated Lab 1/Lab 2 Section 1)
