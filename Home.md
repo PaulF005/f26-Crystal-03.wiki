@@ -16,7 +16,7 @@
 
 The User Manual documents the interfaces, processes, and tasks associated with using Knowledge is Power (KIP). It provides instructions for learners and administrators to navigate the application and utilize its functionality.
 
-### 1.1 Introduction & References
+### 1.1 Overview
 
 * [[Home]]
   * Product Introduction (Abbreviated Lab 1/Lab 2 Section 1)
