@@ -12,7 +12,12 @@
 
 # Table of Contents
 
-## 1. Knowledge is Power
+## 1. User Manual
+
+The User Manual documents the interfaces, processes, and tasks associated with using Knowledge is Power (KIP). It provides instructions for learners and administrators to navigate the application and utilize its functionality.
+
+### 1.1 Introduction & References
+
 * [[Home]]
   * Product Introduction (Abbreviated Lab 1/Lab 2 Section 1)
   * Key Objectives & Scope
@@ -21,38 +26,80 @@
 * [[Glossary & Definitions]]
   * Updated Terminology Index
 
-## 2. Account & Access Management
-* [[Creating an Account]]
-  * User Sign-Up Process Flow
-* [[Logging In and Out]]
-  * User Authentication Protocol
-* [[Navigating the Dashboard]]
-  * Main Dashboard UI Overview
-  * Sidebar Navigation Links and Menu Layout
+### 1.2 Account & Access Management
 
-## 3. Core Application Features & Tasks
-  * Game Interface Elements
-  * Question Generation and Answering Rules
-  * Score Calculations & Game Over Conditions
-* [[Viewing Learning Progress]]
-  * Metrics Dashboard Visuals
-  * Performance History Analytics & Report Generation
+* [[Page: Account Portal]]
+  * Creating an Account
+  * Logging In and Out
+  * Account Authentication
+* [[Page: Dashboard]]
+  * Performance Metrics and History
+  * Progress Tracking and Reporting
 
-## 4. Settings and Preferences
-* [[Settings]]
-  * Accessing the Configuration Profile
-  * Enabling and Disabling Sound Effects Toggle
+### 1.3 Learning & Gameplay
 
-## 5. Installation, Prototype Test Setup & Developer Deployment
-* [[Data Initialization]]
-  * Application Launching (JHipster Console / Docker Engine Deployment)
-  * Database Initialization Schemes
-  * Seeding Virginia Traffic Law Mock Data (CSV/JSON Mock Engine)
+* [[Page: Browser]]
+  * Browsing Available Legal Topics
+  * Selecting Learning Activities
+* [[Page: Game Window]]
+  * Question Generation and Answering
+  * Score Calculation and Game Over Conditions
+
+### 1.4 Administration
+
+* [[Page: Admin Panel]]
+  * Content Management
+  * Legal Reference Management
+
+### 1.5 Settings & Preferences
+
+* [[Page: User Settings]]
+  * Available Configuration Options
+  * Enabling and Disabling Sound Effects
+  * Saving User Preferences
+
+## 2. Developer Guide
+
+The Developer Guide documents the architecture, configuration, implementation, testing, and maintenance of KIP. It is intended for developers and maintainers responsible for building, deploying, and extending the application.
+
+### 2.1 Application Architecture & Implementation
+
+* [[Front-end]]
+  * Front-end Architecture and Components
+  * Application Interfaces and Routing
+  * Client-Side State Management
+* [[Back-end]]
+  * Back-end Architecture and Components
+  * API and Database Integration
+  * Application Configuration
+
+### 2.2 Development Environment & Deployment
+
 * [[Local Environment Setup]]
-  * Prerequisites (Node.js, Java, Docker Container Engine)
-  * Configuration Variables Management (.env Setup)
-  * Running Frontend Components Locally
+  * Prerequisites (Node.js, Java, Docker)
+  * Environment Configuration
+  * Running Front-end and Back-end Components Locally
+* [[Data-Initialization-Process]]
+  * Application Launching (JHipster / Docker)
+  * Database Initialization
+  * Seeding Virginia Traffic Law Mock Data
+  * Data Formatting and Validation
+
+### 2.3 Testing & Quality Assurance
+
 * [[Prototype Test Plan Execution]]
-  * Testing Approach & Schedule
-  * Fault Reporting Protocol & Log Recording
-  * Prototype Verification Procedures
+  * Testing Approach and Schedule
+  * Test Cases and Procedures
+  * Fault Reporting and Data Recording
+  * Requirements Traceability
+* [[Solutions to Known Problems]]
+  * Known Issues and Limitations
+  * Troubleshooting Procedures
+  * Documented Solutions
+
+### 2.4 Technical Configuration
+
+* Application Settings Implementation
+  * Audio Preference State Management
+  * Client-Side Data Persistence
+  * Session Restoration
