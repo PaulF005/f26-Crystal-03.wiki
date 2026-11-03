@@ -29,10 +29,10 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 ### 1.2 Account & Access Management
 
 * [[Page: Account Portal]]
-  * Registering a New Account
-  * Signing in to Your Account
-  * TODO: Signing out of Your Account
-  * TODO: Resetting Your Password
+  * [Registering a New Account](https://github.com/PaulF005/f26-Crystal-03/wiki/Page:-Account-Portal#registering-a-new-account)
+  * [Signing in to Your Account](https://github.com/PaulF005/f26-Crystal-03/wiki/Page:-Account-Portal#signing-in-to-your-account)
+  * TODO: [Signing out of Your Account](https://github.com/PaulF005/f26-Crystal-03/wiki/Page:-Account-Portal#signing-out-of-your-account)
+  * TODO: [Resetting Your Password](https://github.com/PaulF005/f26-Crystal-03/wiki/Page:-Account-Portal#resetting-your-password)
 * [[Page: User Settings]]
   * TODO: Available Configuration Options
   * TODO: Enabling and Disabling Sound Effects
