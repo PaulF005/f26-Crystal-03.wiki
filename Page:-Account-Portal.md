@@ -1,6 +1,7 @@
 **Authors:**  
 
- RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
+ RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)
+  
 ---
 
 The Account Portal allows you to register a new account and sign in to an existing account.
