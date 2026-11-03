@@ -17,3 +17,9 @@ The Account Portal allows you to register a new account and sign in to an existi
 7. Click `Register`.
 8. Your new account will have been registered.
 ## Signing In and Out.
+1. Click `Account` within the Navbar.
+2. Click `Sign In` within the Navbar.
+3. Enter your account's username.
+4. Enter your account's password.
+5. Click `Sign In`.
+6. You will have been signed into your account.
