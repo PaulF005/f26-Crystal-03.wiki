@@ -29,9 +29,10 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 ### 1.2 Account & Access Management
 
 * [[Page: Account Portal]]
-  * TODO: Creating an Account
-  * TODO: Logging In and Out
-  * TODO: Account Authentication
+  * Registering a New Account
+  * Signing in to Your Account
+  * TODO: Signing out of Your Account
+  * TODO: Resetting Your Password
 * [[Page: User Settings]]
   * TODO: Available Configuration Options
   * TODO: Enabling and Disabling Sound Effects
