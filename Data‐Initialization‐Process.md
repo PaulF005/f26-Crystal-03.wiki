@@ -3,8 +3,6 @@
  Csrthom044 - Rachel Thomas - [rthom044@odu.edu](mailto:rthom044@odu.edu)    
  RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
 
----
-
 ## Overview
 
 This page describes how the Knowledge Is Power (KIP) prototype initializes its development database, creates the required database tables, and loads the team's legal education data using JHipster, MySQL, Docker, and Liquibase.
