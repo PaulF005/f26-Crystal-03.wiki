@@ -9,10 +9,10 @@ The Account Portal allows you to register a new account and sign in to an existi
 
 ## Registering a New Account
 1. Click on the `Account` entry on the Navbar
-2. Click on "Register"
+2. Click on `Register`
 3. Enter your preferred username
 4. Enter your associated email address
 5. Enter your preferred password
 6. Enter your chosen password for confirmation
-7. Click "Register"
+7. Click `Register`
 ## Signing In and Out
