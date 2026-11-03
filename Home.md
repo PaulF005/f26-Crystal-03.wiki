@@ -61,11 +61,11 @@ The Developer Guide documents the architecture, configuration, implementation, t
 
 ### 2.1 Application Architecture & Implementation
 
-* [[Front-end]]
+* [[Front‐end]]
   * Front-end Architecture and Components
   * Application Interfaces and Routing
   * Client-Side State Management
-* [[Back-end]]
+* [[Back‐end]]
   * Back-end Architecture and Components
   * API and Database Integration
   * Application Configuration
