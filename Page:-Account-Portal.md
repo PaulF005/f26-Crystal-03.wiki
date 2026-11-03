@@ -19,7 +19,7 @@ If you want to become a KIP user, you are required to supply authentication deta
 7. Click `Register`.
 8. Your new account will have been registered.
 
-## Signing In and Out
+## Signing in to Your Account
 If you are a returning KIP user, you are required to supply your account's authentication details to gain access to it.
 
 1. Click `Account` within the Navbar.
@@ -28,6 +28,9 @@ If you are a returning KIP user, you are required to supply your account's authe
 4. Enter your account's password.
 5. Click `Sign In`.
 6. You will have been signed into your account.
+
+## Signing out of Your Account
+TODO
 
 ## Resetting Your Password
 If you are a returning KIP user who has forgotten your password, you may reset it to a new password to regain access to your account.
