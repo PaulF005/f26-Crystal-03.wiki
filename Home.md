@@ -42,7 +42,7 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 * [[Page: Dashboard]]
   * TODO: Performance Metrics and History
   * TODO: Progress Tracking and Reporting
-* [[Page: Browser]]
+* [[Page: Games]]
   * TODO: Browsing Available Legal Topics
   * TODO: Selecting Learning Activities
 * [[Page: Game Window]]
