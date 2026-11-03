@@ -10,8 +10,6 @@
  Hasibnoor22 - Hasib Noor - [hnoor002@odu.edu](mailto:hnoor002@odu.edu)  
  Nnoor22 - Neela Noor - [nnoor001@odu.edu](mailto:nnoor001@odu.edu)  
 
----
-
 # Table of Contents
 
 ## 1. Knowledge is Power
