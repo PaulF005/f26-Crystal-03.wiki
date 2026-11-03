@@ -19,41 +19,41 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 ### 1.1 Overview
 
 * [[Home]]
-  * Product Introduction (Abbreviated Lab 1/Lab 2 Section 1)
-  * Key Objectives & Scope
+  * TODO: Product Introduction (Abbreviated Lab 1/Lab 2 Section 1)
+  * TODO: Key Objectives & Scope
 * [[References]]
-  * Maintained CS 410/411W Academic & Legal Citations
+  * TODO: Maintained CS 410/411W Academic & Legal Citations
 * [[Glossary & Definitions]]
-  * Updated Terminology Index
+  * TODO: Updated Terminology Index
 
 ### 1.2 Account & Access Management
 
 * [[Page: Account Portal]]
-  * Creating an Account
-  * Logging In and Out
-  * Account Authentication
+  * TODO: Creating an Account
+  * TODO: Logging In and Out
+  * TODO: Account Authentication
 * [[Page: User Settings]]
-  * Available Configuration Options
-  * Enabling and Disabling Sound Effects
-  * Saving User Preferences
+  * TODO: Available Configuration Options
+  * TODO: Enabling and Disabling Sound Effects
+  * TODO: Saving User Preferences
 
 ### 1.3 Learning & Gameplay
 
 * [[Page: Dashboard]]
-  * Performance Metrics and History
-  * Progress Tracking and Reporting
+  * TODO: Performance Metrics and History
+  * TODO: Progress Tracking and Reporting
 * [[Page: Browser]]
-  * Browsing Available Legal Topics
-  * Selecting Learning Activities
+  * TODO: Browsing Available Legal Topics
+  * TODO: Selecting Learning Activities
 * [[Page: Game Window]]
-  * Question Generation and Answering
-  * Score Calculation and Game Over Conditions
+  * TODO: Question Generation and Answering
+  * TODO: Score Calculation and Game Over Conditions
 
 ### 1.4 Administration
 
 * [[Page: Admin Panel]]
-  * Content Management
-  * Legal Reference Management
+  * TODO: Content Management
+  * TODO: Legal Reference Management
 
 ## 2. Developer Guide
 
@@ -73,9 +73,9 @@ The Developer Guide documents the architecture, configuration, implementation, t
 ### 2.2 Development Environment & Deployment
 
 * [[Local Environment Setup]]
-  * Prerequisites (Node.js, Java, Docker)
-  * Environment Configuration
-  * Running Front-end and Back-end Components Locally
+  * TODO: Prerequisites (Node.js, Java, Docker)
+  * TODO: Environment Configuration
+  * TODO: Running Front-end and Back-end Components Locally
 * [[Data-Initialization-Process]]
   * Application Launching (JHipster / Docker)
   * Database Initialization
@@ -85,10 +85,10 @@ The Developer Guide documents the architecture, configuration, implementation, t
 ### 2.3 Testing & Quality Assurance
 
 * [[Prototype Test Plan Execution]]
-  * Testing Approach and Schedule
-  * Test Cases and Procedures
-  * Fault Reporting and Data Recording
-  * Requirements Traceability
+  * TODO: Testing Approach and Schedule
+  * TODO: Test Cases and Procedures
+  * TODO: Fault Reporting and Data Recording
+  * TODO: Requirements Traceability
 * [[Solutions to Known Problems]]
   * Known Issues and Limitations
   * Troubleshooting Procedures
