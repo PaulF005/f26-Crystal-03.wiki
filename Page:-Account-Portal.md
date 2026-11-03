@@ -2,10 +2,6 @@
 
  RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)
   
----
-
-The Account Portal allows you to register a new account and sign in to an existing account.
-
 ## Registering a New Account
 If you want to become a KIP user, you are required to supply authentication details to register a new account.
 
