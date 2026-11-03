@@ -15,4 +15,5 @@ The Account Portal allows you to register a new account and sign in to an existi
 5. Enter your preferred password.
 6. Enter your chosen password for confirmation.
 7. Click `Register`.
+8. 
 ## Signing In and Out.
