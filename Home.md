@@ -1,4 +1,3 @@
-# Table of Contents
 **Authors:** 
 
  PaulF005 - Paul Flynn - [pflyn005@odu.edu](mailto:pflyn005@odu.edu)  
@@ -10,6 +9,8 @@
  Parselangua - Marshall Hoar - [mhoar002@odu.edu](mailto:mhoar002@odu.edu)  
  Hasibnoor22 - Hasib Noor - [hnoor002@odu.edu](mailto:hnoor002@odu.edu)  
  Nnoor22 - Neela Noor - [nnoor001@odu.edu](mailto:nnoor001@odu.edu)  
+
+# Table of Contents
 
 ***
 
