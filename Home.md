@@ -26,7 +26,7 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 * [[Glossary & Definitions]]
   * TODO: Updated Terminology Index
 
-### 1.2 Account & Access Management
+### 1.2 Account Management
 
 * [[Page: Account Portal]]
   * [Registering a New Account](https://github.com/PaulF005/f26-Crystal-03/wiki/Page:-Account-Portal#registering-a-new-account)
