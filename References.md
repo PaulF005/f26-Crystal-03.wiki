@@ -1,1 +1,1 @@
-TODO
+[1] Team Crystal. (2026, October 6). Lab 1 - Knowledge Is Power Product Description. Retrieved October 26, 2026 from https://csrthom044.github.io/crystalknowledge/.
