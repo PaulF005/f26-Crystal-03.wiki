@@ -1,7 +1,7 @@
 # Settings Page – Pending User Feedback Testing
 
 **Authors:**  
-RetroNuva10 - Benjamin Keckley - [[bkeck003@odu.edu](mailto:bkeck003@odu.edu)](mailto:bkeck003@odu.edu)  
+RetroNuva10 - Benjamin Keckley  
 Csrthom044 - Rachel Thomas
 
 ## Interface
