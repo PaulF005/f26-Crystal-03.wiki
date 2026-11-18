@@ -58,17 +58,11 @@ Answers
 
 
 Images
-Pixel image styles are defined in _image.scss. Use the pixel-image class and set --image-width to the image’s width in pixels. The height adjusts automatically.
-
-<img class="pixel-image" src="content/images/ui/logo_kip.png" style="--image-width: 16" alt="KIP logo" />
-
-Use meaningful alt text for images that communicate information. Decorative images can use alt="".
+Pixel image styles are defined in _image.scss. Use the pixel-image class and set --image-width to the image’s width in pixels. The height adjusts automatically. Use meaningful alt text for images that communicate information. Decorative images can use alt="".
 
 
 Accessibility and Responsiveness
-Check that controls can be used with a keyboard and have visible focus indicators. Use labels for form fields and make sure text has enough contrast against its background.
-
-Check pages at different screen sizes and pixel scales. Text and controls should remain readable and should not overlap or be cut off.
+Check that controls can be used with a keyboard and have visible focus indicators. Use labels for form fields and make sure text has enough contrast against its background. Check pages at different screen sizes and pixel scales. Text and controls should remain readable and should not overlap or be cut off.
 
 
 Running the Frontend
