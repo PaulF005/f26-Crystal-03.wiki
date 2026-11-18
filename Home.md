@@ -41,8 +41,8 @@ The User Manual documents the interfaces, processes, and tasks associated with u
 ### 1.3 Learning & Gameplay
 
 * [[Page: Dashboard]]
-  * TODO: Performance Metrics and History
-  * TODO: Progress Tracking and Reporting
+  * [Performance Metrics and History](Page:-Dashboard#performance-metrics-and-history)
+  * [Progress Tracking and Reporting](Page:-Dashboard#progress-tracking-and-reporting)
 * [[Page: Games]]
   * TODO: Browsing Available Legal Topics
   * TODO: Selecting Learning Activities
