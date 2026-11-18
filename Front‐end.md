@@ -2,10 +2,11 @@
 
  RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
  Jelmo009 - Jannah Elmousalami - [jelmo009@odu.edu](mailto:jelmo009@odu.edu)
+ 2011NissanAltima - Brendyn Macaluso - [bmaca003@odu.edu](malito:bmaca003@odu.edu)
 
 # UI Standards
 ## Pixel Scaling
-KIP uses one global pixel scale so the whole site stays consistent. It is defined in _pixel.scss.
+KIP uses one global pixel scale so the whole site stays consistent. It is defined in _pixel.scss. Use --pixel when setting dimensions that should follow the global scale. For example, width: calc(16 * var(--pixel)) sets the width to 16 scaled pixels.
 
 ## Fonts
 KIP’s fonts are defined in _font.scss. Each font has a class and a default size, and the sizes are multiples of --pixel, so they change with the global scale.
@@ -54,6 +55,30 @@ Answers
 + --ui-answer-correct: #1e9643
 + --ui-answer-neutral: #df7126
 + --ui-answer-incorrect: #ac3232
+
+
+Images
+Pixel image styles are defined in _image.scss. Use the pixel-image class and set --image-width to the image’s width in pixels. The height adjusts automatically.
+
+<img class="pixel-image" src="content/images/ui/logo_kip.png" style="--image-width: 16" alt="KIP logo" />
+
+Use meaningful alt text for images that communicate information. Decorative images can use alt="".
+
+
+Accessibility and Responsiveness
+Check that controls can be used with a keyboard and have visible focus indicators. Use labels for form fields and make sure text has enough contrast against its background.
+
+Check pages at different screen sizes and pixel scales. Text and controls should remain readable and should not overlap or be cut off.
+
+
+Running the Frontend
+KIP requires Node.js 24.20.0 or newer. Install dependencies and start the frontend with:
+
+npm install
+npm start
+
+The frontend is available at http://localhost:4200. The backend must also be running for features that use the API, such as signing in.
+
 
 ## Testing
 Execute unit and integration testing reports with:
