@@ -1,7 +1,8 @@
-**Authors:**  
+**Authors:**
 
- RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)   
- Jelmo009 - Jannah Elmousalami - [jelmo009@odu.edu](mailto:jelmo009@odu.edu)  
+RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
+Jelmo009 - Jannah Elmousalami - [jelmo009@odu.edu](mailto:jelmo009@odu.edu)  
+pbandjprogramstyle - Christopher Humphreys - [chump011@odu.edu](mailto:chump011@odu.edu)
 
 # Interface
 
@@ -52,3 +53,95 @@ Lists the games you have completed and when you completed each one. If you haven
 1. Sign in to your account.
 2. Find the Recent Activity box below the other boxes.
 3. Read the list of games you have completed, newest information shown with each game’s completion date and time.
+
+
+## Performance Metrics and History
+
+**Author:** pbandjprogramstyle - Christopher Humphreys - [chump011@odu.edu](mailto:chump011@odu.edu)
+
+The Dashboard provides a summary of your learning activity and performance. This information is available through the Profile Summary and Recent Activity sections.
+
+### Understanding your performance metrics
+
+1. Sign in to your KIP account.
+2. Open the Dashboard.
+3. Locate the Profile Summary box on the right side of the page.
+4. Review the following statistics:
+   - **Games Played:** The number of games played.
+   - **Avg. Performance:** Your average performance across recorded gameplay.
+   - **Day Streak:** Your current streak of practice days.
+   - **Weekly Plays:** The number of games played during the week.
+   - **Favorite Game:** The game identified as your favorite based on your activity.
+5. If a statistic displays a dash (—), no value is currently available.
+
+These statistics allow you to review your activity without opening individual games.
+
+**Figure 1:** Profile Summary displaying performance statistics using simulated demonstration data.
+
+<img width="671" height="202" alt="image" src="https://github.com/user-attachments/assets/1ac5bad5-3335-4bdc-871a-7ee7ff275a37" />
+
+### Reviewing your gameplay history
+
+1. While signed in, open the Dashboard.
+2. Locate the Recent Activity section below the Profile Summary.
+3. Review the completed games listed.
+4. Check the completion date and time displayed underneath each game.
+
+The Recent Activity section provides a quick way to review your previous gameplay sessions.
+
+**Figure 2:** Recent Activity displaying completed Fact or Fiction sessions using simulated demonstration data.
+
+<img width="1348" height="230" alt="image" src="https://github.com/user-attachments/assets/f3c157da-0d11-48e8-b8c2-9dea3b4d3ca8" />
+
+## Progress Tracking and Reporting
+
+**Author:** pbandjprogramstyle - Christopher Humphreys - [chump011@odu.edu](mailto:chump011@odu.edu)
+
+KIP provides a separate Progress page where you can review your performance across available legal topics. This page displays competency percentages, improvement indicators, and information about when topics were last practiced.
+
+### Accessing the Progress page
+
+1. Sign in to your KIP account.
+2. Open the Dashboard.
+3. Locate the Profile Summary box.
+4. Click **View All Progress** at the bottom of the box.
+5. The Progress page will open.
+
+You can also access the Progress page by selecting **Progress** from the navigation menu on the left side of the website.
+
+### Understanding your topic progress
+
+1. Open the Progress page.
+2. Locate the available legal learning modules, such as Virginia Driving Law.
+3. Review the overall competency percentage displayed beside the module name.
+4. Review the improvement percentage shown in parentheses.
+5. Expand the module if its individual topics are not currently visible.
+6. Review the individual topics listed under the module.
+
+For example, Virginia Driving Law includes:
+   - Signs
+   - Signals and pavement markings
+   - Safe Driving
+
+Each topic displays its competency percentage, improvement percentage, progress bar, and last-practiced date.
+
+### Expanding and collapsing a module
+
+1. Open the Progress page.
+2. Find the module you want to review.
+3. Click the module heading to expand or collapse its details.
+4. When expanded, the individual topics and their progress information are displayed.
+5. Click the heading again to hide the details.
+
+### Understanding competency and improvement
+
+- **Competency Percentage:** Displays your current recorded competency for a module or topic.
+- **Improvement Percentage:** Shows the recorded change in competency.
+- **Progress Bar:** Provides a visual representation of the competency percentage.
+- **Last Practiced:** Displays the date you most recently practiced that topic.
+
+The Progress page allows you to identify areas where you have made progress and topics that may need additional practice.
+
+**Figure 3:** Virginia Driving Law progress showing overall and topic-level competency using simulated demonstration data.
+
+<img width="1391" height="279" alt="image" src="https://github.com/user-attachments/assets/a1375cfe-85f6-46ed-8e28-52f2e497a3f1" />
