@@ -1,349 +1,39 @@
-**Authors:**   
+<h1><span>Data Initialization</span></h1><p><strong><span>Project:</span></strong><span> Knowledge Is Power (KIP)</span><br><strong><span>Authors:</span></strong><span> Csrthom044 – Rachel Thomas; RetroNuva10 – Benjamin Keckley</span></p><h2><span>1. Overview</span></h2><p><span>KIP uses JHipster, Docker, MySQL, and Liquibase to manage its database.</span></p><ul><li><p><strong><span>JHipster:</span></strong><span> Generates entities and application structure.</span></p></li><li><p><strong><span>Docker/MySQL:</span></strong><span> Hosts the development database.</span></p></li><li><p><strong><span>Liquibase:</span></strong><span> Creates database tables, manages relationships, and loads data.</span></p></li><li><p><strong><span>CSV files:</span></strong><span> Contain educational content, questions, answers, and game scenarios.</span></p></li></ul><p><span>Liquibase tracks completed migrations in the </span><code><span>DATABASECHANGELOG</span></code><span> table. Previously executed changesets do not normally run again.</span></p><h2><span>2. Starting the Development Environment</span></h2><h3><span>Start MySQL</span></h3><pre><code><span>docker compose -f src/main/docker/mysql.yml up -d</span></code></pre><p><span>Verify the container:</span></p><pre><code><span>docker ps</span></code></pre><h3><span>Start Spring Boot</span></h3><p><strong><span>Windows:</span></strong></p><pre><code><span>.\gradlew.bat bootRun</span></code></pre><p><strong><span>macOS/Linux:</span></strong></p><pre><code><span>./gradlew bootRun</span></code></pre><p><span>The backend normally runs at </span><code><span>http://localhost:8080/</span></code><span>.</span></p><h3><span>Verify the Current Git Version</span></h3><p><span>Before testing or modifying database files:</span></p><pre><code><span>git status -sb
+git fetch origin
+git log -1 --oneline
+git log -1 --oneline origin/main</span></code></pre><p><code><span>git fetch</span></code><span> updates remote references without merging changes into the local branch. Compare commit IDs before assuming the local code is current.</span></p><h2><span>3. JHipster and Liquibase</span></h2><p><span>The application's entity definitions are maintained in </span><code><span>jhipster-jdl.jdl</span></code><span>.</span></p><p><span>When entity regeneration is necessary:</span></p><pre><code><span>jhipster import-jdl jhipster-jdl.jdl --force --skip-fake-data --skip-client</span></code></pre><ul><li><p><code><span>--force</span></code><span> overwrites affected generated files.</span></p></li><li><p><code><span>--skip-fake-data</span></code><span> prevents regeneration of fake-data files.</span></p></li><li><p><code><span>--skip-client</span></code><span> skips Angular client generation.</span></p></li></ul><p><strong><span>Warning:</span></strong><span> Back up or commit changes before regeneration. These flags do not guarantee protection of all customized files.</span></p><h3><span>Liquibase Configuration</span></h3><p><span>The master changelog is located at:</span></p><p><code><span>src/main/resources/config/liquibase/master.xml</span></code></p><p><span>Individual changelogs must be included in this file for Liquibase to process them.</span></p><p><span>The documented development configuration uses:</span></p><pre><code><span>liquibase:
+  contexts: dev, faker</span></code></pre><p><span>Check </span><code><span>application-dev.yml</span></code><span> and </span><code><span>gradle/liquibase.gradle</span></code><span> separately because their context settings may differ.</span></p><p><strong><span>Important:</span></strong><span> Modifying an existing CSV does not automatically reload its data. Liquibase records completed changesets and normally skips them on subsequent startups.</span></p><h2><span>4. CSV Formatting and Relationships</span></h2><p><span>CSV files use semicolons (</span><code><span>;</span></code><span>) to separate columns.</span></p><p><span>Example:</span></p><pre><code><span>id;text;correct;terminal_resolution;next_stage_id
+34001;"Check mirrors and find a safe gap.";true;NULL;32002</span></code></pre><p><span>The Liquibase </span><code><span>loadData</span></code><span> configuration must specify:</span></p><pre><code><span>separator=";"</span></code></pre><h3><span>Empty Fields and NULL Values</span></h3><p><span>Adjacent semicolons indicate empty fields.</span></p><p><span>For example:</span></p><pre><code><span>POSITIVE;;;33002</span></code></pre><p><span>This represents a terminal resolution, two empty fields, and a question ID.</span></p><p><span>An empty string and a database </span><code><span>NULL</span></code><span> are not necessarily equivalent.</span></p><p><span>In Branching Narrative, terminal resolutions determine whether a scenario ends. Continuing answers require a null terminal resolution, while completed scenarios use values such as </span><code><span>POSITIVE</span></code><span> or </span><code><span>NEGATIVE</span></code><span>.</span></p><p><span>Verify the generated SQL to confirm that CSV NULL markers are interpreted correctly.</span></p><h3><span>Foreign-Key Relationships</span></h3><p><span>Related records must exist before dependent records can reference them.</span></p><p><span>For example, a concept may reference a topic or legal content record.</span></p><p><span>Branching Narrative introduced a circular dependency:</span></p><ul><li><p><span>A scenario references its starting stage.</span></p></li><li><p><span>A stage references its scenario.</span></p></li></ul><p><span>The migration addresses this by temporarily allowing a null starting stage, inserting the scenario and stages, updating the reference, and restoring the NOT NULL constraint.</span></p><p><span>Incorrect initialization order can cause foreign-key constraint errors.</span></p><h2><span>5. Validating Database Changes</span></h2><p><span>Before applying a migration, validate the changelog:</span></p><pre><code><span>.\gradlew.bat liquibaseValidate</span></code></pre><p><span>Check pending changesets:</span></p><pre><code><span>.\gradlew.bat liquibaseStatus</span></code></pre><p><span>Generate a SQL preview without executing the migration:</span></p><pre><code><span>.\gradlew.bat liquibaseUpdateSql *&gt; liquibase-sql-preview.txt</span></code></pre><p><span>Review the preview for:</span></p><ul><li><p><span>Unexpected changesets or duplicate records</span></p></li><li><p><span>Invalid foreign-key references</span></p></li><li><p><span>Incorrect NULL values</span></p></li><li><p><span>Unintended schema modifications</span></p></li></ul><p><strong><span>A successful validation or SQL preview does not guarantee that the migration will execute successfully.</span></strong></p><p><span>During Branching Narrative integration, the Gradle Liquibase context initially selected older </span><code><span>faker</span></code><span> changesets instead of the intended migration. Always verify which changesets will execute before updating the database.</span></p><h2><span>6. Verifying Database Initialization</span></h2><p><span>Connect to the local MySQL database:</span></p><pre><code><span>docker exec -it kip-mysql-1 mysql -u root -p kip</span></code></pre><p><span>Check tables and record counts:</span></p><pre><code><span>SHOW TABLES;
 
- Csrthom044 - Rachel Thomas - [rthom044@odu.edu](mailto:rthom044@odu.edu)    
- RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
-
-## Overview
-
-This page describes how the Knowledge Is Power (KIP) prototype initializes its development database, creates the required database tables, and loads the team's legal education data using JHipster, MySQL, Docker, and Liquibase.
-
-KIP uses JHipster to generate the application's entities and database structure. The team maintains its own CSV files containing legal topics, concepts, questions, answers, and other application data.
-
-## 1. Application and Infrastructure Initialization
-
-Before initializing the database, make sure the following tools are installed:
-
-- Java and Gradle
-- Node.js and npm
-- Docker
-- MySQL through Docker
-- JHipster CLI, if regenerating entities
-
-Open a terminal in the KIP project directory.
-
-### Starting the MySQL Database
-
-**macOS / Linux**
-
-```bash
-docker compose -f src/main/docker/mysql.yml up -d
-```
-
-**Windows (Command Prompt / PowerShell)**
-
-```cmd
-docker compose -f src/main/docker/mysql.yml up -d
-```
-
-This starts the MySQL container used by the development environment.
-
-To verify that the container is running:
-
-```bash
-docker ps
-```
-
-### Starting the Application
-
-**macOS / Linux**
-
-```bash
-./gradlew bootRun
-```
-
-**Windows (Command Prompt / PowerShell)**
-
-```cmd
-.\gradlew.bat bootRun
-```
-
-The backend runs locally at:
-
-http://localhost:8080/
-
-### Optional: JHipster Control Center
-
-The JHipster Control Center can be used for monitoring and diagnostics.
-
-```bash
-docker compose -f src/main/docker/jhipster-control-center.yml up -d
-```
-
-This service is optional and is not required to initialize the MySQL database.
-
-## 2. JHipster Domain Language (JDL) Schema Processing
-
-The application's entities, relationships, and validation constraints are defined using the JHipster Domain Language (JDL).
-
-The project's JDL file is:
-
-`jhipster-jdl.jdl`
-
-JHipster regeneration is only necessary when changes are made to the application's entity structure, such as adding fields, modifying relationships, or updating validation constraints.
-
-### Regenerating Entities
-
-**macOS / Linux**
-
-```bash
-jhipster import-jdl jhipster-jdl.jdl --force --skip-fake-data --skip-client
-```
-
-**Windows (Command Prompt / PowerShell)**
-
-```cmd
-jhipster import-jdl jhipster-jdl.jdl --force --skip-fake-data --skip-client
-```
-
-### Command Options
-
-- `--force`: Automatically overwrites existing generated files without prompting for confirmation.
-- `--skip-fake-data`: Prevents JHipster from generating replacement fake data, helping preserve the team's customized CSV records.
-- `--skip-client`: Skips Angular client-side code generation, helping preserve existing frontend modifications.
-
-### Warning: Using `--force`
-
-The `--force` flag should be used with caution because it allows JHipster to overwrite existing files without asking for confirmation. Any manual modifications to affected generated files may be lost.
-
-Before regenerating entities:
-
-1. Commit or back up existing changes.
-2. Verify that the JDL file contains the intended entity definitions.
-3. Use `--skip-fake-data` and `--skip-client` when the existing sample data and Angular frontend should be preserved.
-4. Review the generated changes using `git diff` before committing.
-
-**Note:** The `--force` flag does not delete the MySQL database or automatically reset Liquibase. It affects files generated by JHipster. The skip flags reduce the scope of regeneration but do not guarantee that all customized files are protected.
-
-## 3. Database Schema Migration and Seeding (Liquibase)
-
-KIP uses Liquibase to manage database schema migrations and initialize development data.
-
-The main Liquibase configuration is located at:
-
-`src/main/resources/config/liquibase/master.xml`
-
-This file references the changesets responsible for creating database tables, defining relationships, and loading development data.
-
-### Configuring Liquibase
-
-Open:
-
-`src/main/resources/config/application-dev.yml`
-
-Locate the Liquibase configuration and enable both development and faker contexts:
-
-```yaml
-liquibase:
-  contexts: dev, faker
-```
-
-The `dev` context enables development-specific changesets.
-
-The `faker` context allows eligible sample-data changesets to execute.
-
-Although the context is named `faker`, KIP uses team-maintained CSV records rather than relying on randomly generated legal education data.
-
-### Loading Legal Education Data
-
-The team's CSV files are stored in:
-
-`src/main/resources/config/liquibase/fake-data/`
-
-Examples include:
-
-- `topic.csv`
-- `concept.csv`
-- `legal_content.csv`
-- `answer.csv`
-- `concept_progress.csv`
-- `game_progress.csv`
-
-These files provide the development records used by the application.
-
-### CSV Formatting Requirements
-
-CSV files use semicolons (`;`) as delimiters rather than commas.
-
-For example:
-
-```csv
-id;name
-101;"Constitutional Law"
-103;"Copyright Law"
-```
-
-When editing CSV files:
-
-1. Separate columns using semicolons.
-2. Enclose text values in quotation marks when appropriate.
-3. Ensure column names match the database structure.
-4. Verify that relationship IDs reference existing records.
-5. Preserve the team's legal education content.
-
-### Foreign Key Relationships
-
-Some records depend on data from other tables.
-
-For example, the `concept` table references records from the `topic` and `legal_content` tables.
-
-These referenced records must exist before the dependent concept records are inserted.
-
-Incorrect initialization order can cause foreign key constraint errors.
-
-## 4. Running Database Initialization
-
-After starting MySQL and configuring Liquibase, start the backend:
-
-```bash
-./gradlew bootRun
-```
-
-Liquibase checks which changesets have already been applied and executes eligible changesets that have not yet run.
-
-Successful startup should include messages similar to:
-
-```text
-Liquibase has updated your database
-
-Started KipApp
-
-Application 'kip' is running!
-Local: http://localhost:8080/
-```
-
-Liquibase records completed changesets in the `DATABASECHANGELOG` table.
-
-Previously executed changesets are not normally executed again when the application restarts.
-
-## 5. Verifying Initialized Data
-
-After the backend starts, verify that the expected development records are present.
-
-### Connecting to MySQL
-
-Run:
-
-```bash
-docker exec -it kip-mysql-1 mysql -u root kip
-```
-
-### Checking Database Records
-
-Execute the following SQL queries:
-
-```sql
 SELECT COUNT(*) FROM topic;
 SELECT COUNT(*) FROM concept;
-SELECT COUNT(*) FROM legal_content;
-```
+SELECT COUNT(*) FROM question;
+SELECT COUNT(*) FROM answer;
+SELECT COUNT(*) FROM scenario;
+SELECT COUNT(*) FROM stage;</span></code></pre><p><span>Check executed migrations:</span></p><pre><code><span>SELECT ID, AUTHOR, FILENAME, EXECTYPE
+FROM DATABASECHANGELOG
+ORDER BY DATEEXECUTED DESC, ORDEREXECUTED DESC;</span></code></pre><p><span>Verify that expected records and referenced IDs exist. Record counts can differ depending on the database state and executed changesets.</span></p><h2><span>7. Troubleshooting and Best Practices</span></h2>
+Issue | Recommended Check
+-- | --
+Missing tables or data | Check Liquibase logs, contexts, and DATABASECHANGELOG
+Foreign-key errors | Verify referenced records and initialization order
+CSV import errors | Check semicolons, column names, NULL values, and IDs
+MySQL connection errors | Verify Docker and the MySQL container
+Login problems | Check backend logs, authentication, and database connectivity
+Angular proxy errors | Confirm the Spring Boot backend is running
+Liquibase lock errors | Check for active migrations before clearing a stale lock
 
-The KIP development database was verified with the following record counts:
+<h3><span>Database Resets</span></h3><p><code><span>liquibaseDropAll</span></code><span> deletes database objects and their data.</span></p><p><strong><span>Only use it on a confirmed disposable local database when a complete reset is intended.</span></strong><span> Never use it casually on a shared database.</span></p><h3><span>Git and Pull Requests</span></h3><p><span>Before committing database changes, review the staged files:</span></p><pre><code><span>git diff --cached --name-only</span></code></pre><p><span>For a pull request into the team's main branch:</span></p><ul><li><p><strong><span>Base:</span></strong><span> </span><code><span>main</span></code></p></li><li><p><strong><span>Compare:</span></strong><span> Your feature branch</span></p></li></ul><p><span>Include the relevant CSV files, Liquibase changelog, and </span><code><span>master.xml</span></code><span> when the migration must load automatically.</span></p><p><span>Exclude temporary troubleshooting scripts, backups, and SQL previews unless they are intentionally part of the contribution.</span></p><h2><span>8. Final Recommendations</span></h2><p><span>Before merging database-related changes:</span></p><ol start="1"><li><p><span>Verify the current Git branch and code version.</span></p></li><li><p><span>Confirm required database records and relationships.</span></p></li><li><p><span>Validate Liquibase and inspect pending changesets.</span></p></li><li><p><span>Review the generated SQL before applying migrations.</span></p></li><li><p><span>Test database initialization and application functionality separately.</span></p></li><li><p><span>Document what passed, failed, or remains untested.</span></p></li></ol><p><strong><span>Key takeaway:</span></strong><span> Successful database initialization requires correct schema relationships, properly formatted CSV files, correctly configured Liquibase changesets, and verification of the resulting database state.</span></p>
 
-| Table | Record Count |
-|---|---|
-| topic | 2 |
-| concept | 3 |
-| legal_content | 3 |
+<h2><span>Backend Changes and Database Dependencies</span></h2><p><span>KIP uses </span><strong><span>JHipster</span></strong><span>, which generates application components based on defined entities and relationships. These components include Java domain classes, repositories, REST controllers, and Liquibase database changelogs.</span></p><p><span>Because the application uses both generated and customized code, </span><strong><span>not every backend change requires a database update</span></strong><span>.</span></p><h3><span>When Backend Changes Affect the Database</span></h3>
+Type of Change | Database Impact
+-- | --
+Modifying business logic in Java services | Usually no schema change
+Updating REST controllers or API endpoints | Usually no schema change
+Changing repository queries | May affect how existing data is retrieved or modified
+Adding or modifying entity fields | May require a Liquibase migration
+Changing entity relationships | May require foreign-key or schema updates
+Modifying CSV seed data | Requires an appropriate data migration to update existing records
+Changing game logic | May require verification of existing database relationships and values
 
-These counts confirm that the expected records were present in the development database at the time of verification.
-
-To exit MySQL:
-
-```sql
-exit;
-```
-
-## 6. Updating Existing CSV Data
-
-When modifying existing CSV data, JHipster regeneration is not required unless the database structure has changed.
-
-Liquibase tracks previously executed changesets, so changing a CSV file does not automatically reload its contents.
-
-For a disposable local development database, a reset can be performed when necessary.
-
-**macOS / Linux**
-
-```bash
-./gradlew liquibaseDropAll
-./gradlew bootRun
-```
-
-**Windows (Command Prompt / PowerShell)**
-
-```cmd
-.\gradlew.bat liquibaseDropAll
-.\gradlew.bat bootRun
-```
-
-**Warning:** `liquibaseDropAll` removes database objects and their data. This should only be used when a complete local database reset is intended. Back up any data that must be preserved.
-
-After resetting, Liquibase can recreate the database structure and load the configured development data.
-
-## 7. Troubleshooting
-
-### Liquibase Changes Are Not Applied
-
-Liquibase stores completed changesets in the `DATABASECHANGELOG` table.
-
-If a changeset has already executed, restarting the backend will not normally execute it again.
-
-Verify that the correct contexts are enabled and that the changeset has not already been recorded as completed.
-
-### Foreign Key Constraint Errors
-
-Foreign key errors occur when records reference other records that do not exist.
-
-Verify that referenced records are initialized before dependent records.
-
-For example, `topic` and `legal_content` records must exist before dependent `concept` records are inserted.
-
-### CSV Parsing Errors
-
-Verify that:
-
-- Semicolons are used as delimiters.
-- Required columns are present.
-- Text values are correctly formatted.
-- Relationship IDs are valid.
-- CSV column names match the database schema.
-
-### MySQL Connection Errors
-
-If the backend cannot connect to MySQL, verify that Docker is running and the database container is active.
-
-```bash
-docker ps
-```
-
-If the container is stopped, restart it:
-
-```bash
-docker compose -f src/main/docker/mysql.yml up -d
-```
-
-### Missing Sample Data
-
-If database tables exist but expected records are missing, verify the Liquibase contexts in `application-dev.yml`:
-
-```yaml
-liquibase:
-  contexts: dev, faker
-```
-
-Also verify that the corresponding CSV loading changesets are included in the Liquibase configuration.
-
-### JHipster Replaced Existing CSV Data
-
-If entity regeneration replaces the team's CSV files with automatically generated records, restore the team's maintained files from version control or a backup.
-
-The development data should preserve the legal education content maintained by the KIP team.
-
-## 8. Additional Notes
-
-KIP separates database structure from development data.
-
-JHipster defines and generates the application entities, Liquibase manages database migrations, and the team's CSV files supply the initial development records.
-
-Database initialization should be performed carefully to avoid overwriting existing data or introducing inconsistent relationships.
-
-The procedures on this page apply to the local development environment and should not be used to reset production databases.
+<h3><span>Understanding JHipster's Role</span></h3><p><span>JHipster generates application code and database migration files from entity definitions. However, </span><strong><span>changes made directly to Java classes do not automatically update the MySQL database schema</span></strong><span>.</span></p><p><span>Likewise, modifying an existing CSV file does not automatically reload its contents. Liquibase tracks executed changesets through the </span><code><span>DATABASECHANGELOG</span></code><span> table.</span></p><p><span>As development progresses, manually customized code, JDL definitions, Liquibase changelogs, and database records must remain consistent.</span></p><h3><span>Recommended Verification</span></h3><p><span>When backend changes are introduced:</span></p><ol start="1"><li><p><strong><span>Identify the scope:</span></strong><span> Determine whether the change affects application logic, entity structure, or stored data.</span></p></li><li><p><strong><span>Review dependencies:</span></strong><span> Check whether existing database tables, columns, or relationships are referenced.</span></p></li><li><p><strong><span>Verify migrations:</span></strong><span> If the schema or initialization data changes, confirm that the necessary Liquibase changesets are included.</span></p></li><li><p><strong><span>Test functionality:</span></strong><span> Confirm that affected application features work with the current database state.</span></p></li><li><p><strong><span>Communicate discrepancies:</span></strong><span> Document unexpected differences and coordinate with the team before modifying or resetting database records.</span></p></li></ol><p><strong><span>Important:</span></strong><span> A successful application startup does not necessarily confirm that all database-dependent features function correctly. Backend changes should be evaluated according to their dependencies, even when no schema migration is required.</span></p><p><span>This verification process helps maintain consistency between JHipster-generated components, customized backend functionality, and the development database.</span></p>
