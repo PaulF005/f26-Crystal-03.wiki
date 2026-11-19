@@ -4,6 +4,9 @@ RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)
 Jelmo009 - Jannah Elmousalami - [jelmo009@odu.edu](mailto:jelmo009@odu.edu)  
 pbandjprogramstyle - Christopher Humphreys - [chump011@odu.edu](mailto:chump011@odu.edu)
 
+
+Nnoor22 - Neela Noor - [nnoor001@odu.edu](mailto:nnoor001@odu.edu)
+
 # Interface
 
 The Dashboard is the first page you see when you open KIP. It has a header at the top and boxes below it.
@@ -88,6 +91,16 @@ These statistics allow you to review your activity without opening individual ga
 4. Check the completion date and time displayed underneath each game.
 
 The Recent Activity section provides a quick way to review your previous gameplay sessions.
+
+### Understanding Game History Entries
+
+Each entry in Recent Activity represents a completed game session. The game name identifies the activity played, while the completion date and time show when the session ended.
+
+1. Sign in and open the **Dashboard**.
+2. Scroll to the **Recent Activity** section.
+3. Find the completed game you want to review.
+4. Read the game name and its completion date and time.
+5. Compare the entries to review your recent gameplay activity.
 
 **Figure 2:** Recent Activity displaying completed Fact or Fiction sessions using simulated demonstration data.
 
