@@ -58,5 +58,5 @@ If you are a returning KIP user who has forgotten your password, you may reset i
 <img width="965" height="374" alt="image" src="https://github.com/user-attachments/assets/b8f84478-dd91-4529-903f-a7848527d24b" />
 
 5. Click `Reset Password`.
-6. Follow the instructions on the email that you will have received.
+6. Follow the instructions within the received email.
 7. You will have reset your password.
