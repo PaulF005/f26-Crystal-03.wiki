@@ -3,6 +3,7 @@
 RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
 Jelmo009 - Jannah Elmousalami - [jelmo009@odu.edu](mailto:jelmo009@odu.edu)  
 Hasibnoor22 - Hasib Noor - [hnoor002@odu.edu](mailto:hnoor002@odu.edu)  
+Nnoor22 - Neela Noor - [nnoor001@odu.edu](mailto:nnoor001@odu.edu)
 
 # Interface
 
@@ -22,6 +23,14 @@ Each card represents one game. From top to bottom, a card shows:
 <img width="1150" height="613" alt="Screenshot 2026-11-18 at 7 22 53 PM" src="https://github.com/user-attachments/assets/852ca622-1580-4fa0-8d21-a14078a64b55" />
 
 *Figure 1: KIP Games page showing the currently available learning activities.*
+
+## Viewing Available Games
+
+1. Click **Games** in the navigation menu.
+2. The Games page displays the available games as cards.
+3. Review each game’s name, image, description, status, and experience level.
+4. Scroll down if additional games are available.
+5. Select a game card to open that game.
 
 ## Opening a game
 1. Click Games within the Navbar, or click Browse Games on the Dashboard.
