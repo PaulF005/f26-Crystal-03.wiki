@@ -20,8 +20,8 @@ Each card represents one game. From top to bottom, a card shows:
 ## The current games are:
 + Fact or Fiction?
 + Choose the Outcome
+<img width="1150" height="613" alt="Screenshot 2026-11-18 at 7 22 53 PM" src="https://github.com/user-attachments/assets/852ca622-1580-4fa0-8d21-a14078a64b55" />
 
-<img width="1916" height="920" alt="Screenshot 2026-11-18 at 7 19 30 PM" src="https://github.com/user-attachments/assets/b77bde54-ecb4-45d1-a795-207569860e27" />
 *Figure 1: KIP Games page showing the currently available learning activities.*
 
 ## Opening a game
