@@ -2,9 +2,7 @@
 
 RetroNuva10 - Benjamin Keckley - [bkeck003@odu.edu](mailto:bkeck003@odu.edu)  
 Jelmo009 - Jannah Elmousalami - [jelmo009@odu.edu](mailto:jelmo009@odu.edu)  
-pbandjprogramstyle - Christopher Humphreys - [chump011@odu.edu](mailto:chump011@odu.edu)
-
-
+pbandjprogramstyle - Christopher Humphreys - [chump011@odu.edu](mailto:chump011@odu.edu)  
 Nnoor22 - Neela Noor - [nnoor001@odu.edu](mailto:nnoor001@odu.edu)
 
 # Interface
