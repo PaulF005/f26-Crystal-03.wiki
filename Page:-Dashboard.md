@@ -16,12 +16,15 @@ Displays the title “Welcome to KIP” and the line “Practice your legal know
 Tells you to choose a game to practice your legal knowledge today. It also has a Browse Games button.
 
 ## Profile Summary box
-If you are not signed in, it asks you to sign in to see your profile and progress, with a sign in button. If you are signed in, it shows a welcome message and five stats:
-+ Games Played
-+ Avg. Performance
-+ Day Streak
-+ Weekly Plays
-+ Favorite Game
+
+If you are signed out, the Profile Summary box asks you to sign in to see your profile and progress. If you are signed in, it welcomes you by username and shows six stats.
+
+- Games Played
+- Avg. Performance
+- Day Streak
+- Weekly Plays
+- Favorite Game
+- Strongest Topic
 
 A dash (—) appears where a stat has no data yet.
 
@@ -73,13 +76,15 @@ The Dashboard provides a summary of your learning activity and performance. This
    - **Day Streak:** Your current streak of practice days.
    - **Weekly Plays:** The number of games played during the week.
    - **Favorite Game:** The game identified as your favorite based on your activity.
+   - **Strongest Topic:** The topic you’ve practiced with the highest overall competency. If two topics have the same competency, the one you practiced more recently takes priority. Until you practice a topic, this stat shows a dash (—).
 5. If a statistic displays a dash (—), no value is currently available.
 
 These statistics allow you to review your activity without opening individual games.
 
-**Figure 1:** Profile Summary displaying performance statistics using simulated demonstration data.
+**Figure 1.** The Dashboard’s Profile Summary shows six stats for the signed-in learner. In this demonstration, Virginia Driving Law is the learner’s strongest topic.
 
-<img width="671" height="202" alt="image" src="https://github.com/user-attachments/assets/1ac5bad5-3335-4bdc-871a-7ee7ff275a37" />
+<img width="1512" height="862" alt="image" src="https://github.com/user-attachments/assets/794f84a1-c4f5-447f-9ecd-7bbe1c1b4a17" />
+
 
 ### Reviewing your gameplay history
 
