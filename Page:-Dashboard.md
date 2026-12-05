@@ -17,7 +17,7 @@ Tells you to choose a game to practice your legal knowledge today. It also has a
 
 ## Profile Summary box
 
-If you are signed out, the Profile Summary box asks you to sign in to see your profile and progress. If you are signed in, it welcomes you by username and shows six stats.
+If you are signed out, the Profile Summary box asks you to sign in to see your profile and progress. If you are signed in, it welcomes you by username and shows eight stats.
 
 - Games Played
 - Avg. Performance
@@ -25,6 +25,8 @@ If you are signed out, the Profile Summary box asks you to sign in to see your p
 - Weekly Plays
 - Favorite Game
 - Strongest Topic
+- Making Progress
+- Needs Practice
 
 A dash (—) appears where a stat has no data yet.
 
@@ -73,18 +75,21 @@ The Dashboard provides a summary of your learning activity and performance. This
 4. Review the following statistics:
    - **Games Played:** The number of games played.
    - **Avg. Performance:** Your average performance across recorded gameplay.
-   - **Day Streak:** Your current streak of practice days.
-   - **Weekly Plays:** The number of games played during the week.
-   - **Favorite Game:** The game identified as your favorite based on your activity.
+   - **Day Streak:** The number of consecutive days you have completed at least one game. Your streak remains active if you last played yesterday.
+   - **Weekly Plays:** The number of games completed within the last seven calendar days, including today.
+   - **Favorite Game:** The game you have completed the most. If two games have the same number of completions, the most recently completed game takes priority.
    - **Strongest Topic:** The topic you’ve practiced with the highest overall competency. If two topics have the same competency, the one you practiced more recently takes priority. Until you practice a topic, this stat shows a dash (—).
+   - **Making Progress:** The practiced topic with the largest recorded improvement where your competency before the latest improvement was below 50%. Topics that have reached 100% competency are excluded.
+   - **Needs Practice:** The practiced topic with the lowest current competency below 100%. If two topics have the same competency, the topic with the least recorded improvement takes priority.
 5. If a statistic displays a dash (—), no value is currently available.
+
+The same topic may appear under Strongest Topic, Making Progress, and Needs Practice depending on your recorded progress. This is especially common if you have only practiced one topic.
 
 These statistics allow you to review your activity without opening individual games.
 
-**Figure 1.** The Dashboard’s Profile Summary shows six stats for the signed-in learner. In this demonstration, Virginia Driving Law is the learner’s strongest topic.
+**Figure 1.** The Dashboard’s Profile Summary shows all eight stats for the signed-in learner. Virginia Driving Law is displayed as the learner’s Strongest Topic, Making Progress, and Needs Practice based on their current progress.
 
-<img width="1512" height="862" alt="image" src="https://github.com/user-attachments/assets/794f84a1-c4f5-447f-9ecd-7bbe1c1b4a17" />
-
+<img width="1512" height="862" alt="Screenshot 2026-12-05 at 1 22 20 AM" src="https://github.com/user-attachments/assets/eaed9aea-9a7d-4456-8cbe-33a3a5ca93d4" />
 
 ### Reviewing your gameplay history
 
@@ -105,9 +110,9 @@ Each entry in Recent Activity represents a completed game session. The game name
 4. Read the game name and its completion date and time.
 5. Compare the entries to review your recent gameplay activity.
 
-**Figure 2:** Recent Activity displaying completed Fact or Fiction sessions using simulated demonstration data.
+**Figure 2:** Recent Activity displaying completed Fact or Fiction sessions, including the most recent session completed on December 5, 2026.
 
-<img width="1348" height="230" alt="image" src="https://github.com/user-attachments/assets/f3c157da-0d11-48e8-b8c2-9dea3b4d3ca8" />
+<img width="363" height="284" alt="image" src="https://github.com/user-attachments/assets/c04224d7-c135-4816-b320-727e03eec881" />
 
 ## Progress Tracking and Reporting
 
@@ -134,12 +139,12 @@ You can also access the Progress page by selecting **Progress** from the navigat
 5. Expand the module if its individual topics are not currently visible.
 6. Review the individual topics listed under the module.
 
-For example, Virginia Driving Law includes:
+For example, the Virginia Driving Law topic includes the following concepts:
    - Signs
    - Signals and pavement markings
    - Safe Driving
 
-Each topic displays its competency percentage, improvement percentage, progress bar, and last-practiced date.
+Each concept displays its competency percentage, improvement percentage, progress bar, and last-practiced date.
 
 ### Expanding and collapsing a module
 
@@ -158,6 +163,7 @@ Each topic displays its competency percentage, improvement percentage, progress 
 
 The Progress page allows you to identify areas where you have made progress and topics that may need additional practice.
 
-**Figure 3:** Virginia Driving Law progress showing overall and topic-level competency using simulated demonstration data.
+**Figure 3:** Virginia Driving Law progress showing overall competency and individual concept progress after completing a game session.
 
-<img width="1391" height="279" alt="image" src="https://github.com/user-attachments/assets/a1375cfe-85f6-46ed-8e28-52f2e497a3f1" />
+<img width="1358" height="337" alt="image" src="https://github.com/user-attachments/assets/adde9e90-4522-4a52-bb22-fea6bdb2ae70" />
+
